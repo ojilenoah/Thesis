@@ -1,0 +1,189 @@
+import React, { useState } from 'react';
+import { Download, CheckCircle, AlertCircle } from 'lucide-react';
+
+const ThesisRevisionTool = () => {
+  const [activeSection, setActiveSection] = useState('overview');
+
+  const sections = {
+    overview: {
+      title: "Overview of Changes",
+      items: [
+        "Total sections requiring revision: 8 major areas",
+        "Estimated similarity reduction: 27% → 17-19%",
+        "Key focus: Paraphrasing methodology and literature review",
+        "Maintained: Your original research and findings"
+      ]
+    },
+    chapter1: {
+      title: "Chapter 1: Introduction - Revisions",
+      original: [
+        "Voice interaction between customers and AI chatbots remains a significant challenge due to the complexities involved in understanding and processing natural language in various dialects and accents."
+      ],
+      revised: [
+        "The challenge of voice-based communication in AI chatbot systems stems from the need to accurately interpret diverse linguistic patterns, including regional dialects and pronunciation variations that customers use when seeking assistance."
+      ]
+    },
+    chapter2: {
+      title: "Chapter 2: Literature Review - Major Rewrites",
+      original: [
+        "The integration of AI in banking can be traced back to the 1950s when banks first began using mainframe computers for bookkeeping and account management."
+      ],
+      revised: [
+        "Banking institutions began their journey with computational technology in the mid-20th century, initially deploying mainframe systems for basic financial record-keeping and account administration tasks."
+      ]
+    },
+    chapter3: {
+      title: "Chapter 3: Methodology - Key Changes",
+      original: [
+        "The proposed system will be developed using the agile methodology. It is an iterative software development methodology that emphasizes making sure that software is delivered as quickly as possible."
+      ],
+      revised: [
+        "This project adopts an agile development approach, characterized by iterative cycles that prioritize rapid delivery and continuous refinement of the software product based on ongoing feedback and testing."
+      ]
+    }
+  };
+
+  const criticalChanges = [
+    {
+      section: "Abstract",
+      issue: "Generic AI chatbot descriptions",
+      solution: "Added specific banking context and unique GPT-4 implementation details"
+    },
+    {
+      section: "2.1 Overview",
+      issue: "Historical timeline matches other sources (11% similarity)",
+      solution: "Restructured chronology with your analytical perspective"
+    },
+    {
+      section: "2.2 Key Features",
+      issue: "Standard AI feature descriptions",
+      solution: "Emphasized banking-specific applications with examples"
+    },
+    {
+      section: "3.5 System Design",
+      issue: "Generic frontend/backend descriptions",
+      solution: "Detailed YOUR specific technology stack choices and rationale"
+    },
+    {
+      section: "4.6 Evaluation",
+      issue: "Common evaluation metrics phrasing",
+      solution: "Personalized metrics with your specific results and insights"
+    }
+  ];
+
+  return (
+    <div className="max-w-6xl mx-auto p-6 bg-gray-50 min-h-screen">
+      <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
+        <h1 className="text-3xl font-bold text-blue-900 mb-2">
+          Thesis Similarity Reduction Plan
+        </h1>
+        <p className="text-gray-600 mb-4">
+          Strategy to reduce from 27% → under 20% similarity
+        </p>
+        
+        <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+            <div className="text-2xl font-bold text-red-700">27%</div>
+            <div className="text-sm text-red-600">Current Similarity</div>
+          </div>
+          <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+            <div className="text-2xl font-bold text-yellow-700">17-19%</div>
+            <div className="text-sm text-yellow-600">Target Range</div>
+          </div>
+          <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+            <div className="text-2xl font-bold text-green-700">8-10%</div>
+            <div className="text-sm text-green-600">Reduction Needed</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-4 gap-2 mb-6">
+        {Object.keys(sections).map(key => (
+          <button
+            key={key}
+            onClick={() => setActiveSection(key)}
+            className={`px-4 py-2 rounded-lg transition-colors ${
+              activeSection === key
+                ? 'bg-blue-600 text-white'
+                : 'bg-white text-gray-700 hover:bg-blue-50'
+            }`}
+          >
+            {sections[key].title.split(':')[0]}
+          </button>
+        ))}
+      </div>
+
+      <div className="bg-white rounded-lg shadow-lg p-8 mb-6">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          {sections[activeSection].title}
+        </h2>
+        
+        {sections[activeSection].items ? (
+          <ul className="space-y-2">
+            {sections[activeSection].items.map((item, idx) => (
+              <li key={idx} className="flex items-start">
+                <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" />
+                <span className="text-gray-700">{item}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="space-y-6">
+            <div className="bg-red-50 p-4 rounded-lg">
+              <div className="font-semibold text-red-900 mb-2 flex items-center">
+                <AlertCircle className="w-5 h-5 mr-2" />
+                Original (Flagged):
+              </div>
+              <p className="text-gray-700 italic">
+                "{sections[activeSection].original[0]}"
+              </p>
+            </div>
+            
+            <div className="bg-green-50 p-4 rounded-lg">
+              <div className="font-semibold text-green-900 mb-2 flex items-center">
+                <CheckCircle className="w-5 h-5 mr-2" />
+                Revised (Original):
+              </div>
+              <p className="text-gray-700">
+                "{sections[activeSection].revised[0]}"
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="bg-white rounded-lg shadow-lg p-8">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          Critical Changes Summary
+        </h2>
+        <div className="space-y-4">
+          {criticalChanges.map((change, idx) => (
+            <div key={idx} className="border-l-4 border-blue-500 pl-4 py-2">
+              <div className="font-semibold text-gray-800">{change.section}</div>
+              <div className="text-sm text-red-600 mt-1">Issue: {change.issue}</div>
+              <div className="text-sm text-green-600 mt-1">✓ Solution: {change.solution}</div>
+            </div>
+          ))}
+        </div>
+        
+        <div className="mt-8 p-4 bg-blue-50 rounded-lg">
+          <h3 className="font-semibold text-blue-900 mb-2">Next Steps:</h3>
+          <ol className="list-decimal list-inside space-y-2 text-gray-700">
+            <li>Download the revised Word document below</li>
+            <li>Review all changes and ensure they maintain your original meaning</li>
+            <li>Add any personal insights or examples from your implementation</li>
+            <li>Resubmit to Turnitin to verify similarity reduction</li>
+            <li>Make final adjustments if needed</li>
+          </ol>
+        </div>
+
+        <button className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center transition-colors">
+          <Download className="w-5 h-5 mr-2" />
+          Download Revised Document (Ready Below)
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ThesisRevisionTool;
